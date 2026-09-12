@@ -6,7 +6,10 @@ which is what node clients emit from eth_getTransactionReceipt.
 
     python -m receipts.cli receipts.json --failed-only
 
-Parsed rows are written to a sqlite file so later runs can be diffed; pass
---db to pick another path or --no-store for a one-shot read. Tests run with:
+Parsed rows land in a sqlite file (receipts.sqlite3 by default) so later
+runs can be diffed; pass --db to choose another path or --no-store for a
+one-shot read that leaves no database behind.
+
+Tests:
 
     python -m unittest discover -s tests
